@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZETA — ระบุวงเงินและแนบเอกสาร (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-lavender': '#A16CC5',
+        'brand-blossom': '#F8C7DF',
+        'brand-sky': '#C4E8FF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#78459B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3DAFF',
+        'light-on-primary-container': '#2F004C',
+        'light-secondary': '#795367',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FECCE4',
+        'light-on-secondary-container': '#462638',
+        'light-tertiary': '#3E6073',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#0D3446',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F3FF',
+        'light-on-background': '#22162F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EEDCFD',
+        'light-surface-container-low': '#FDFBFF',
+        'light-surface-container': '#F7EFFF',
+        'light-surface-container-high': '#F1E3FF',
+        'light-surface-container-highest': '#E7D4FA',
+        'light-on-surface': '#22162F',
+        'light-on-surface-variant': '#5C4F6B',
+        'light-outline': '#8B7D9B',
+        'light-outline-variant': '#E4D5F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Prompt"', 'sans-serif'],
+        'label': ['"Prompt"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto px-4 py-4 gap-4">
+    <div id="toast" class="fixed bottom-4 left-4 right-4 z-50 hidden items-center gap-2 bg-light-on-surface text-light-surface px-4 py-3 rounded-lg shadow-lg">
+      <span class="material-symbols-outlined text-brand-blossom text-[18px]" aria-hidden="true">check_circle</span>
+      <span id="toast-text" class="font-label text-xs">แจ้งเตือน</span>
+    </div>
+
+    <header class="flex items-center justify-between gap-2">
+      <button type="button" onclick="window.location.href='./index.html'" aria-label="ย้อนกลับ" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="text-center">
+        <p class="font-label text-xs text-light-primary">ขั้นตอนที่ 2 จาก 2</p>
+        <h1 class="font-headline text-[22px] font-bold text-light-on-surface">วงเงินและเอกสาร</h1>
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <section class="bg-light-primary text-light-on-primary rounded-xl p-4 flex items-center justify-between gap-2 shadow-sm">
+      <div>
+        <span class="font-label text-xs opacity-90 block">วงเงินสูงสุดที่อนุมัติ</span>
+        <span id="approvedLimitDisplay" class="font-display text-[30px] font-bold tabular-nums">฿500</span>
+      </div>
+      <span id="provinceBadgeDisplay" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface text-light-primary font-label text-xs">
+        เขตไม่ระบุ
+      </span>
+    </section>
+
+    <section id="approvedReborrowBanner" hidden class="p-4 rounded-xl bg-success-container border border-success text-on-success-container flex flex-col gap-1">
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+        <strong class="font-title text-base font-semibold">อย่ากรอกซ้ำ — มีข้อมูลอยู่แล้ว สามารถเบิกวงเงินต่อได้เลย</strong>
+      </div>
+      <p class="font-body text-xs">อย่ากรอกซ้ำ สามารถกรอกยอดเงินที่ต้องการและช่องทางรับเงินแล้วดำเนินการต่อได้เลย</p>
+    </section>
+
+    <section id="blockedAlertBanner" hidden class="p-4 rounded-xl bg-warning-container border border-warning text-on-warning-container flex items-start gap-2">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+      <div class="flex flex-col gap-0.5">
+        <strong class="font-title text-base font-semibold">อย่ากรอกซ้ำ</strong>
+        <p id="blockedAlertText" class="font-body text-xs">อย่ากรอกซ้ำ รายการนี้มีข้อมูลในระบบอยู่แล้ว สามารถกรอกข้อมูลต่อได้ตามปกติ</p>
+      </div>
+    </section>
+
+    <main class="bg-light-surface border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+      <form id="step2Form" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <label for="requestedAmount" class="font-label text-sm font-semibold text-light-on-surface">จำนวนเงินที่ต้องการรับ (บาท) *</label>
+          <input id="requestedAmount" type="number" min="100" max="10000" required oninput="updateLatestRepaymentSummary()" placeholder="ระบุจำนวนเงินไม่เกินวงเงินอนุมัติ" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-title text-base font-semibold tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <p id="limitHintText" class="font-body text-xs text-light-on-surface-variant">กรอกได้ตั้งแต่ ฿100 ถึงสูงสุด ฿500</p>
+          <div id="quickAmountButtons" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-base font-semibold text-light-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">account_balance</span>
+              ช่องทางการรับเงิน *
+            </h2>
+            <span id="receiveChannelShortBadge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-xs font-semibold">KBANK</span>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-light-on-surface">เลือกธนาคาร *</span>
+            <select id="receiveChannel" required onchange="onReceiveChannelChange()" class="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="KBANK | กสิกรไทย" selected>KBANK — ธนาคารกสิกรไทย</option>
+              <option value="KTB | กรุงไทย">KTB — ธนาคารกรุงไทย</option>
+              <option value="BBL | กรุงเทพ">BBL — ธนาคารกรุงเทพ</option>
+              <option value="SCB | ไทยพาณิชย์">SCB — ธนาคารไทยพาณิชย์</option>
+              <option value="TTB | ทีเอ็มบีธนชาต">TTB — ธนาคารทีเอ็มบีธนชาต</option>
+              <option value="GSB | ออมสิน">GSB — ธนาคารออมสิน</option>
+              <option value="BAY | กรุงศรีอยุธยา">BAY — ธนาคารกรุงศรีอยุธยา</option>
+              <option value="TMN | ทรูมันนี่วอลเล็ท">TMN — ทรูมันนี่วอลเล็ท (TrueMoney Wallet)</option>
+              <option value="OTHER | อื่นๆ">OTHER — อื่นๆ (พิมพ์ระบุเอง)</option>
+            </select>
+          </label>
+
+          <label id="customReceiveChannelGroup" hidden class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-light-primary">ระบุชื่อธนาคาร / ช่องทางรับเงินเอง *</span>
+            <input id="customReceiveChannel" type="text" oninput="onReceiveChannelChange()" placeholder="เช่น พร้อมเพย์, ธนาคารอิสลาม (IBANK), ซีไอเอ็มบี (CIMB)" class="w-full px-3.5 py-2.5 rounded-lg border border-light-primary bg-light-surface text-light-on-surface font-body text-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span id="receiveAccountLabel" class="font-label text-xs font-semibold text-light-on-surface">เลขที่บัญชีรับเงิน *</span>
+            <input id="receiveAccountNo" type="text" required placeholder="ระบุเลขที่บัญชีธนาคาร" class="w-full px-3.5 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-light-on-surface">ชื่อเจ้าของบัญชี / วอลเล็ท *</span>
+            <input id="receiveAccountName" type="text" required placeholder="ชื่อ-นามสกุล ตรงกับบัญชีรับเงิน" class="w-full px-3.5 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <label id="addressFieldGroup" class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-light-on-surface">ที่อยู่ปัจจุบันอย่างละเอียด *</span>
+          <textarea id="detailedAddress" rows="3" required placeholder="บ้านเลขที่ หมู่ ซอย ถนน ตำบล/แขวง อำเภอ/เขต รหัสไปรษณีย์" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+        </label>
+
+        <div id="docsFieldGroup" class="flex flex-col gap-2.5 pt-1">
+          <h2 class="font-title text-base font-semibold text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">folder_open</span>
+            แนบเอกสารประกอบ (3 รายการ)
+          </h2>
+
+          <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-sm font-semibold text-light-on-surface">1. รูปตัวเองคู่บัตรประชาชน *</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-xs">บังคับ</span>
+            </div>
+            <p class="font-body text-xs text-light-on-surface-variant bg-light-surface-container p-2 rounded">
+              เขียนกำกับบนกระดาษ/ภาพว่า: <strong class="text-light-primary">"ใช้สำหรับกู้เงินบ้าน zeta"</strong>
+            </p>
+            <input id="doc1" type="file" accept="image/*" required onchange="previewFile(this, 'p1')" class="block w-full font-body text-xs text-light-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-light-primary-container file:text-light-on-primary-container file:font-label file:text-xs cursor-pointer">
+            <span id="p1" class="hidden font-label text-xs text-success"></span>
+          </div>
+
+          <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-sm font-semibold text-light-on-surface">2. รูปถ่ายบัตรประชาชน *</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-xs">บังคับ</span>
+            </div>
+            <p class="font-body text-xs text-light-on-surface-variant bg-light-surface-container p-2 rounded">
+              เขียนกำกับบนกระดาษ/ภาพว่า: <strong class="text-light-primary">"ใช้สำหรับกู้เงินบ้าน zeta"</strong>
+            </p>
+            <input id="doc2" type="file" accept="image/*" required onchange="previewFile(this, 'p2')" class="block w-full font-body text-xs text-light-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-light-primary-container file:text-light-on-primary-container file:font-label file:text-xs cursor-pointer">
+            <span id="p2" class="hidden font-label text-xs text-success"></span>
+          </div>
+
+          <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-sm font-semibold text-light-on-surface">3. บัตรนักเรียน / นักศึกษา / พนักงาน *</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-xs">บังคับ</span>
+            </div>
+            <input id="doc3" type="file" accept="image/*" required onchange="previewFile(this, 'p3')" class="block w-full font-body text-xs text-light-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-light-primary-container file:text-light-on-primary-container file:font-label file:text-xs cursor-pointer">
+            <span id="p3" class="hidden font-label text-xs text-success"></span>
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-sm font-semibold shadow-sm hover:opacity-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="submitBtnText">ยืนยันและบันทึกข้อมูลทั้งหมด</span>
+        </button>
+      </form>
+
+      <section id="paymentChannelSection" class="p-4 rounded-xl bg-light-tertiary-container/60 border border-light-tertiary text-light-on-surface flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+          <div>
+            <p class="font-label text-[11px] font-semibold text-light-tertiary">แยกส่วนสำหรับเรียกเก็บและชำระคืน</p>
+            <h2 class="font-title text-base font-semibold text-light-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-light-tertiary text-[20px]" aria-hidden="true">qr_code_2</span>
+              ช่องทางชำระเงิน
+            </h2>
+          </div>
+          <span id="latestDrawdownCycleBadge" class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-tertiary font-label text-[11px] font-semibold">รอบล่าสุด</span>
+        </div>
+
+        <div class="p-3 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs text-light-on-surface-variant">
+            <span>ยอดขอเบิกรอบล่าสุด:</span>
+            <strong id="latestDrawdownPrincipal" class="text-light-on-surface tabular-nums">฿0</strong>
+          </div>
+          <div class="flex justify-between text-xs text-light-on-surface-variant">
+            <span>ระยะเวลา / ดอกเบี้ย:</span>
+            <strong id="latestDrawdownMeta" class="text-light-on-surface tabular-nums">-</strong>
+          </div>
+          <div class="flex justify-between items-baseline pt-1.5 border-t border-light-outline-variant">
+            <span class="font-label text-xs font-semibold text-light-on-surface">จำนวนเงินที่ต้องชำระคืน:</span>
+            <strong id="latestDrawdownTotal" class="font-headline text-lg font-bold text-success tabular-nums">฿0</strong>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-light-on-surface">อัปโหลดรูป QR / ช่องทางเรียกเก็บเงิน</span>
+            <input id="collectionQrImage" type="file" accept="image/*" onchange="onCollectionQrUpload(this)" class="block w-full font-body text-xs text-light-on-surface-variant file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-light-tertiary-container file:text-light-on-tertiary-container file:font-label file:text-xs cursor-pointer">
+          </label>
+          <span id="collectionQrStatus" class="font-label text-xs text-light-on-surface-variant">ยังไม่ได้อัปโหลดรูปสำหรับเรียกเก็บเงิน</span>
+          <div id="collectionQrPreviewWrap" hidden class="pt-1 flex flex-col items-center gap-1.5">
+            <img id="collectionQrPreviewImg" src="" alt="รูปช่องทางเรียกเก็บเงิน" class="max-h-48 w-auto rounded-lg border border-light-outline-variant object-contain bg-light-surface-container-low p-1">
+            <span class="font-label text-[11px] text-success">พร้อมใช้แสดงช่องทางเรียกเก็บเงินชำระคืน</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="submitStatusCard" hidden class="p-4 rounded-xl bg-warning-container border border-light-outline-variant flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-title text-base font-semibold text-on-warning-container">ประวัติการลงทะเบียน</span>
+          <span id="submittedStatusBadge" class="px-3 py-1 rounded-full bg-light-surface text-on-warning-container font-label text-xs">รอตรวจสอบ</span>
+        </div>
+        <div class="text-sm text-on-warning-container flex flex-col gap-1">
+          <span>รหัสอ้างอิง: <strong id="submittedId" class="font-mono">-</strong></span>
+          <span>ผู้สมัคร: <strong id="submittedName">-</strong></span>
+          <span>ยอดที่ขอรับ: <strong id="submittedAmount">฿0</strong></span>
+          <span>ช่องทางรับเงิน: <strong id="submittedReceiveChannel">-</strong></span>
+          <span>ยอดที่ต้องชำระคืน: <strong id="submittedRepayTotal">฿0</strong></span>
+          <span>สถานะ: <strong id="submittedStatusText">รอตรวจสอบ</strong></span>
+        </div>
+        <button type="button" onclick="window.location.href='./index.html'" class="w-full py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-sm font-semibold">
+          กลับไปหน้าแรก
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzI4vOwVcV2ROXrDu6bS2FvcFR9hQifsMp8F6Mf0_R5LIXE1NwV49BSyG8KjBn41qRg/exec";
+    let currentMaxLimit = 500;
+    let currentDraftRecord = {};
+    let isReborrowMode = false;
+    let collectionQrDataUrl = "";
+
+    function hasRejectedText(val) {
+      return String(val || "").trim().includes("ปฏิเสธ");
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/[^0-9]/g, "");
+    }
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+    function formatMoney(num) {
+      const n = Number(num) || 0;
+      return "฿" + n.toLocaleString("th-TH", {
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+    function formatAreaLabel(rawProvince) {
+      const cleaned = String(rawProvince || "").trim();
+      if (!cleaned) return "เขตไม่ระบุ";
+      if (cleaned.startsWith("เขต")) return cleaned;
+      const withoutPrefix = cleaned.replace(/^(จังหวัด|จ\.?)\s*/u, "").trim();
+      return "เขต" + (withoutPrefix || cleaned);
+    }
+
+    function calculateRatePercent(principal, days) {
+      const p = Math.max(100, Math.min(10000, Number(principal) || 100));
+      const d = Math.max(1, Math.min(7, Number(days) || 1));
+      const rateAt100 = 20 + (d - 1) * 12.5;
+      const rateAt1000 = 25 + (d - 1) * 12.5;
+      const ratio = Math.min(1, Math.max(0, (p - 100) / (1000 - 100)));
+      return Number((rateAt100 + ratio * (rateAt1000 - rateAt100)).toFixed(4));
+    }
+
+    function updateLatestRepaymentSummary() {
+      const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "{}");
+      const reqInputVal = Number(document.getElementById("requestedAmount").value);
+      const principal = reqInputVal > 0 ? reqInputVal : (Number(currentDraftRecord.requested || draft.requested || 0) || 0);
+      const days = Math.max(1, Math.min(7, Number(currentDraftRecord.repayDays || draft.repayDays || 1) || 1));
+
+      let totalRepay = Number(currentDraftRecord.totalRepayment || draft.totalRepayment || 0);
+      let ratePct = Number(currentDraftRecord.interestRate || 0);
+
+      if (principal > 0) {
+        ratePct = calculateRatePercent(principal, days);
+        const interest = Number(((principal * ratePct) / 100).toFixed(2));
+        totalRepay = Number((principal + interest).toFixed(2));
+      } else {
+        totalRepay = 0;
+      }
+
+      document.getElementById("latestDrawdownPrincipal").textContent = formatMoney(principal);
+      document.getElementById("latestDrawdownMeta").textContent = principal > 0 ? `${days} วัน • ดอกเบี้ย ${ratePct}%` : "-";
+      document.getElementById("latestDrawdownTotal").textContent = formatMoney(totalRepay);
+    }
+
+    function getResolvedReceiveChannel() {
+      const selectVal = document.getElementById("receiveChannel").value || "KBANK | กสิกรไทย";
+      const code = selectVal.split("|")[0].trim() || "KBANK";
+      const customText = document.getElementById("customReceiveChannel").value.trim();
+
+      if (code === "OTHER") {
+        return {
+          code: "OTHER",
+          label: customText ? `OTHER | ${customText}` : "OTHER | ระบุเอง",
+          shortBadge: "OTHER",
+          customText
+        };
+      }
+
+      return {
+        code,
+        label: selectVal,
+        shortBadge: code,
+        customText: ""
+      };
+    }
+
+    function onReceiveChannelChange() {
+      const selectVal = document.getElementById("receiveChannel").value || "KBANK | กสิกรไทย";
+      const code = selectVal.split("|")[0].trim() || "KBANK";
+      const customGroup = document.getElementById("customReceiveChannelGroup");
+      const customInput = document.getElementById("customReceiveChannel");
+
+      if (code === "OTHER") {
+        customGroup.hidden = false;
+        customInput.required = true;
+        document.getElementById("receiveChannelShortBadge").textContent = "OTHER";
+        const customLabel = customInput.value.trim() || "ช่องทางที่ระบุเอง";
+        document.getElementById("receiveAccountLabel").textContent = `เลขที่บัญชี / รายละเอียดรับเงิน (${customLabel}) *`;
+        document.getElementById("receiveAccountNo").placeholder = `ระบุเลขที่บัญชีหรือข้อมูลรับเงิน (${customLabel})`;
+      } else {
+        customGroup.hidden = true;
+        customInput.required = false;
+        document.getElementById("receiveChannelShortBadge").textContent = code;
+        if (code === "TMN") {
+          document.getElementById("receiveAccountLabel").textContent = "เบอร์โทรศัพท์ทรูมันนี่วอลเล็ท *";
+          document.getElementById("receiveAccountNo").placeholder = "08X-XXX-XXXX";
+        } else {
+          document.getElementById("receiveAccountLabel").textContent = `เลขที่บัญชีรับเงิน (${code}) *`;
+          document.getElementById("receiveAccountNo").placeholder = `ระบุเลขที่บัญชี ${code}`;
+        }
+      }
+    }
+
+    function onCollectionQrUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        collectionQrDataUrl = String(reader.result || "");
+        try {
+          localStorage.setItem("zeta_collection_qr_image", collectionQrDataUrl);
+        } catch (err) {}
+        document.getElementById("collectionQrStatus").textContent = "✓ แนบรูปเรียกเก็บเงินแล้ว: " + file.name;
+        document.getElementById("collectionQrStatus").className = "font-label text-xs text-success";
+        document.getElementById("collectionQrPreviewImg").src = collectionQrDataUrl;
+        document.getElementById("collectionQrPreviewWrap").hidden = false;
+        showToast("อัปโหลดรูปสำหรับเรียกเก็บเงินเรียบร้อยแล้ว");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function readFileAsDataUrl(inputId) {
+      return new Promise((resolve) => {
+        const input = document.getElementById(inputId);
+        const file = input && input.files && input.files[0];
+        if (!file) {
+          resolve("");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderQuickAmountButtons(maxLimit) {
+      const safeMax = Math.max(100, Math.min(10000, Number(maxLimit) || 500));
+      currentMaxLimit = safeMax;
+      document.getElementById("approvedLimitDisplay").textContent = "฿" + safeMax.toLocaleString("th-TH");
+      const inputEl = document.getElementById("requestedAmount");
+      inputEl.max = safeMax;
+      inputEl.placeholder = `ระบุจำนวนเงินไม่เกิน ฿${safeMax.toLocaleString("th-TH")}`;
+      document.getElementById("limitHintText").textContent = `กรอกได้ตั้งแต่ ฿100 ถึงสูงสุด ฿${safeMax.toLocaleString("th-TH")}`;
+
+      const candidates = [
+        { val: 100, label: "ขั้นต่ำ ฿100", primary: false },
+        { val: Math.round((safeMax / 2) / 50) * 50, label: null, primary: false },
+        { val: safeMax, label: `เต็มวงเงิน ฿${safeMax.toLocaleString("th-TH")}`, primary: true }
+      ];
+
+      const uniqueButtons = [];
+      const seen = new Set();
+      candidates.forEach(item => {
+        if (item.val >= 100 && item.val <= safeMax && !seen.has(item.val)) {
+          seen.add(item.val);
+          uniqueButtons.push({
+            val: item.val,
+            label: item.label || `฿${item.val.toLocaleString("th-TH")}`,
+            primary: item.primary
+          });
+        }
+      });
+
+      document.getElementById("quickAmountButtons").innerHTML = uniqueButtons.map(btn => {
+        const cls = btn.primary
+          ? "px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-xs"
+          : "px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-xs hover:bg-light-surface-container-high";
+        return `<button type="button" onclick="setAmount(${btn.val})" class="${cls}">${btn.label}</button>`;
+      }).join("");
+    }
+
+    function showDuplicateWarningBanner(msg) {
+      document.getElementById("blockedAlertText").textContent = msg || "อย่ากรอกซ้ำ";
+      document.getElementById("blockedAlertBanner").hidden = false;
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.classList.remove("opacity-50", "cursor-not-allowed");
+    }
+
+    function applyApprovedReborrowUI(record) {
+      isReborrowMode = true;
+      document.getElementById("blockedAlertBanner").hidden = true;
+      document.getElementById("approvedReborrowBanner").hidden = false;
+
+      const approvedLimit = Math.max(100, Number(record?.limit || currentMaxLimit) || 500);
+      renderQuickAmountButtons(approvedLimit);
+
+      if (record?.address && record.address !== "-") {
+        document.getElementById("detailedAddress").value = record.address;
+      }
+
+      document.getElementById("addressFieldGroup").hidden = true;
+      document.getElementById("docsFieldGroup").hidden = true;
+      document.getElementById("detailedAddress").required = false;
+      document.getElementById("doc1").required = false;
+      document.getElementById("doc2").required = false;
+      document.getElementById("doc3").required = false;
+
+      document.getElementById("submitBtnText").textContent = "ยืนยันส่งคำขอเบิกวงเงินใหม่";
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.classList.remove("opacity-50", "cursor-not-allowed");
+    }
+
+    function clearStep2BlockedUI() {
+      isReborrowMode = false;
+      document.getElementById("blockedAlertBanner").hidden = true;
+      document.getElementById("approvedReborrowBanner").hidden = true;
+      document.getElementById("addressFieldGroup").hidden = false;
+      document.getElementById("docsFieldGroup").hidden = false;
+      document.getElementById("detailedAddress").required = true;
+      document.getElementById("doc1").required = true;
+      document.getElementById("doc2").required = true;
+      document.getElementById("doc3").required = true;
+      document.getElementById("submitBtnText").textContent = "ยืนยันและบันทึกข้อมูลทั้งหมด";
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.classList.remove("opacity-50", "cursor-not-allowed");
+    }
+
+    async function fetchRegistrationState(phone, name) {
+      try {
+        const url = `${SCRIPT_URL}?action=checkRegistration&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        return await res.json();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function lockStep2FormAsSubmitted(record, receiveSummary, repayTotal) {
+      document.getElementById("submittedId").textContent = record.id || "-";
+      document.getElementById("submittedName").textContent = record.name || "-";
+      document.getElementById("submittedAmount").textContent = formatMoney(Number(record.requested || 0));
+      document.getElementById("submittedReceiveChannel").textContent = receiveSummary || "-";
+      document.getElementById("submittedRepayTotal").textContent = formatMoney(repayTotal || 0);
+      document.getElementById("submittedStatusBadge").textContent = record.status || "รอตรวจสอบ";
+      document.getElementById("submittedStatusText").textContent = record.status || "รอตรวจสอบ";
+      document.getElementById("submitStatusCard").hidden = false;
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.classList.add("opacity-50", "cursor-not-allowed");
+      Array.from(document.getElementById("step2Form").elements).forEach(el => {
+        if (el.id !== "submitBtn") el.disabled = true;
+      });
+    }
+
+    (async function initDraft() {
+      let limitVal = 500;
+      clearStep2BlockedUI();
+      onReceiveChannelChange();
+
+      try {
+        const savedQr = localStorage.getItem("zeta_collection_qr_image") || "";
+        if (savedQr) {
+          collectionQrDataUrl = savedQr;
+          document.getElementById("collectionQrStatus").textContent = "✓ มีรูปสำหรับเรียกเก็บเงินที่บันทึกไว้";
+          document.getElementById("collectionQrStatus").className = "font-label text-xs text-success";
+          document.getElementById("collectionQrPreviewImg").src = savedQr;
+          document.getElementById("collectionQrPreviewWrap").hidden = false;
+        }
+      } catch (err) {}
+
+      try {
+        const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "{}");
+        currentDraftRecord = draft;
+        if (Number(draft.limit) > 0) limitVal = Number(draft.limit);
+        renderQuickAmountButtons(limitVal);
+
+        if (Number(draft.requested) > 0) {
+          document.getElementById("requestedAmount").value = Math.min(limitVal, Number(draft.requested));
+        }
+        if (draft.name) {
+          document.getElementById("receiveAccountName").value = draft.name;
+        }
+        if (draft.province) {
+          document.getElementById("provinceBadgeDisplay").textContent = formatAreaLabel(draft.province);
+        }
+        updateLatestRepaymentSummary();
+
+        if (draft.phone || draft.name) {
+          const checkData = await fetchRegistrationState(draft.phone || "", draft.name || "");
+          const rec = checkData && checkData.record ? checkData.record : null;
+          if (rec) {
+            const latestLimit = Number(rec.limit) > 0 ? Number(rec.limit) : limitVal;
+            currentDraftRecord = { ...draft, ...rec, limit: latestLimit };
+            if (rec.province) document.getElementById("provinceBadgeDisplay").textContent = formatAreaLabel(rec.province);
+            renderQuickAmountButtons(latestLimit);
+            updateLatestRepaymentSummary();
+          }
+
+          const status = String(rec?.status || "").trim();
+          if (status === "อนุมัติแล้ว") {
+            applyApprovedReborrowUI(currentDraftRecord);
+          } else {
+            clearStep2BlockedUI();
+          }
+        }
+      } catch (err) {
+        renderQuickAmountButtons(limitVal);
+        updateLatestRepaymentSummary();
+      }
+    })();
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2600);
+    }
+    function setAmount(val) {
+      const capped = Math.min(Number(val) || 100, currentMaxLimit);
+      document.getElementById("requestedAmount").value = capped;
+      updateLatestRepaymentSummary();
+    }
+    function previewFile(input, id) {
+      const el = document.getElementById(id);
+      if (input.files && input.files[0]) {
+        el.textContent = "✓ แนบแล้ว: " + input.files[0].name;
+        el.classList.remove("hidden");
+      }
+    }
+
+    async function sendApplicationToSheet(payload, isDrawdown) {
+      const actionName = isDrawdown ? "requestDrawdown" : "create";
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: actionName, ...payload })
+        });
+        return await res.json();
+      } catch (err) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: actionName, ...payload })
+          });
+          return { ok: true };
+        } catch (e) {
+          return { ok: false };
+        }
+      }
+    }
+
+    document.getElementById("step2Form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+
+      const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "{}");
+      const merged = { ...draft, ...currentDraftRecord };
+
+      const effectiveLimit = Number(merged.limit) > 0 ? Number(merged.limit) : currentMaxLimit;
+      const rawReq = Number(document.getElementById("requestedAmount").value) || 0;
+      if (rawReq > effectiveLimit) {
+        showToast(`จำนวนเงินต้องไม่เกินวงเงินที่อนุมัติ ${formatMoney(effectiveLimit)}`);
+        btn.disabled = false;
+        return;
+      }
+
+      const resolvedChannel = getResolvedReceiveChannel();
+      if (resolvedChannel.code === "OTHER" && !resolvedChannel.customText) {
+        showToast("กรุณาระบุชื่อช่องทางรับเงินในช่อง 'อื่นๆ'");
+        document.getElementById("customReceiveChannel").focus();
+        btn.disabled = false;
+        return;
+      }
+
+      const receiveAccountNoVal = document.getElementById("receiveAccountNo").value.trim();
+      const receiveAccountNameVal = document.getElementById("receiveAccountName").value.trim();
+      const receiveChannelSummary = `${resolvedChannel.label} (${receiveAccountNoVal} - ${receiveAccountNameVal})`;
+
+      const days = Math.max(1, Math.min(7, Number(merged.repayDays || 1) || 1));
+      const ratePct = calculateRatePercent(rawReq, days);
+      const interestAmt = Number(((rawReq * ratePct) / 100).toFixed(2));
+      const totalRepayAmt = Number((rawReq + interestAmt).toFixed(2));
+
+      const useDrawdown = isReborrowMode || String(merged.status || "").trim() === "อนุมัติแล้ว";
+      const addressVal = document.getElementById("detailedAddress").value.trim() || merged.address || "-";
+
+      const [doc1Image, doc2Image, doc3Image] = useDrawdown
+        ? ["", "", ""]
+        : await Promise.all([
+            readFileAsDataUrl("doc1"),
+            readFileAsDataUrl("doc2"),
+            readFileAsDataUrl("doc3")
+          ]);
+
+      const newRecord = {
+        id: merged.id || ("ZETA-" + Date.now().toString().slice(-6)),
+        name: merged.name || "-",
+        age: merged.age || 0,
+        phone: merged.phone || "-",
+        province: merged.province || "-",
+        work: merged.work || "-",
+        income: merged.income || 0,
+        requested: rawReq,
+        limit: effectiveLimit,
+        repay: merged.repay || "-",
+        repayDays: days,
+        interestRate: ratePct,
+        interestAmount: interestAmt,
+        totalRepayment: totalRepayAmt,
+        receiveChannel: receiveChannelSummary,
+        customReceiveChannel: resolvedChannel.customText,
+        collectionQrImage: collectionQrDataUrl,
+        address: `${addressVal} | ช่องทางรับเงิน: ${receiveChannelSummary}`,
+        status: "รอตรวจสอบ",
+        stage: useDrawdown ? "ขอเบิกวงเงินใหม่" : "ส่งครบ 2 ขั้นตอน",
+        doc1Image,
+        doc2Image,
+        doc3Image
+      };
+
+      const syncRes = await sendApplicationToSheet(newRecord, useDrawdown);
+      if (syncRes && hasRejectedText(syncRes.record?.status) && hasRejectedText(syncRes.error)) {
+        showDuplicateWarningBanner("อย่ากรอกซ้ำ รายการนี้มีข้อมูลซ้ำในระบบ");
+        showToast("อย่ากรอกซ้ำ");
+        return;
+      }
+
+      try {
+        const apps = JSON.parse(localStorage.getItem("zeta_applications") || "[]");
+        const idx = apps.findIndex(a => a.id === newRecord.id);
+        if (idx >= 0) apps[idx] = { ...apps[idx], ...newRecord };
+        else apps.unshift(newRecord);
+        localStorage.setItem("zeta_applications", JSON.stringify(apps));
+        localStorage.setItem("zeta_submitted_user", JSON.stringify({
+          id: newRecord.id,
+          name: normalizeName(newRecord.name),
+          phone: normalizePhone(newRecord.phone),
+          status: newRecord.status
+        }));
+        localStorage.setItem("zeta_draft_applicant", JSON.stringify({
+          ...merged,
+          ...newRecord
+        }));
+      } catch (err) {}
+
+      document.getElementById("latestDrawdownCycleBadge").textContent = `รอบ ${newRecord.id}`;
+      updateLatestRepaymentSummary();
+      lockStep2FormAsSubmitted(newRecord, receiveChannelSummary, totalRepayAmt);
+      showToast(useDrawdown ? "ส่งคำขอเบิกวงเงินใหม่แล้ว รอแอดมินตรวจสอบอนุมัติ" : "บันทึกข้อมูล ช่องทางรับเงิน และแนบเอกสารเรียบร้อยแล้ว");
+    });
+  </script>
+</body></html>

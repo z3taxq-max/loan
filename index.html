@@ -1,0 +1,858 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZETA — ประเมินคุณสมบัติ (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-lavender': '#A16CC5',
+        'brand-blossom': '#F8C7DF',
+        'brand-sky': '#C4E8FF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#78459B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3DAFF',
+        'light-on-primary-container': '#2F004C',
+        'light-secondary': '#795367',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FECCE4',
+        'light-on-secondary-container': '#462638',
+        'light-tertiary': '#3E6073',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#0D3446',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F3FF',
+        'light-on-background': '#22162F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EEDCFD',
+        'light-surface-container-low': '#FDFBFF',
+        'light-surface-container': '#F7EFFF',
+        'light-surface-container-high': '#F1E3FF',
+        'light-surface-container-highest': '#E7D4FA',
+        'light-on-surface': '#22162F',
+        'light-on-surface-variant': '#5C4F6B',
+        'light-outline': '#8B7D9B',
+        'light-outline-variant': '#E4D5F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Prompt"', 'sans-serif'],
+        'label': ['"Prompt"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto px-4 py-4 gap-4">
+    <div id="toast" class="fixed bottom-4 left-4 right-4 z-50 hidden items-center gap-2 bg-light-on-surface text-light-surface px-4 py-3 rounded-lg shadow-lg">
+      <span class="material-symbols-outlined text-brand-blossom text-[18px]" aria-hidden="true">auto_awesome</span>
+      <span id="toast-text" class="font-label text-xs">แจ้งเตือน</span>
+    </div>
+
+    <header class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_person</span>
+        </div>
+        <div>
+          <p class="font-label text-xs text-light-primary">ZETA PRIVATE PORTAL</p>
+          <h1 class="font-headline text-[22px] font-bold text-light-on-surface">ZETA</h1>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-xs text-light-on-surface-variant">สำหรับผู้สมัคร</span>
+    </header>
+
+    <nav aria-label="ขั้นตอนการสมัคร" class="bg-light-surface border border-light-outline-variant rounded-lg p-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-xs">1</span>
+        <span class="font-label text-sm font-semibold text-light-on-surface">ประเมินคุณสมบัติ</span>
+      </div>
+      <span class="font-label text-xs text-light-on-surface-variant">1 จาก 2</span>
+    </nav>
+
+    <section id="historyCard" hidden class="p-4 rounded-xl bg-light-surface border border-light-outline-variant text-light-on-surface flex flex-col gap-2.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-base font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">history</span>
+          ประวัติการลงทะเบียน
+        </span>
+        <span id="historyStatusBadge" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-xs">-</span>
+      </div>
+      <p id="historyDescText" class="font-body text-xs text-light-on-surface-variant">อย่ากรอกซ้ำ หากมีข้อมูลอยู่แล้วสามารถดำเนินการต่อได้ทันที</p>
+      <div class="text-xs flex flex-col gap-0.5 pt-2 border-t border-light-outline-variant">
+        <span>รหัสอ้างอิง: <strong id="historyId" class="font-mono">-</strong></span>
+        <span>ผู้สมัคร: <strong id="historyName">-</strong></span>
+        <span>เบอร์โทร: <strong id="historyPhone">-</strong></span>
+        <span>วงเงินที่ได้รับอนุมัติ: <strong id="historyLimit" class="text-light-primary tabular-nums">฿0</strong></span>
+        <span>สถานะล่าสุด: <strong id="historyStatusText">-</strong></span>
+      </div>
+      <button id="quickReborrowBtn" type="button" hidden onclick="window.location.href='./documents.html'" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-success text-on-success font-label text-sm font-semibold hover:opacity-95">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+        <span>เบิกวงเงินใหม่ (ไม่ต้องกรอกข้อมูลซ้ำ)</span>
+      </button>
+    </section>
+
+    <main class="bg-light-surface border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+        <div>
+          <h2 class="font-headline text-xl font-semibold text-light-on-surface">ข้อมูลผู้สมัครเบื้องต้น</h2>
+          <p class="font-body text-sm text-light-on-surface-variant">วงเงินสูงสุด ฿10,000 • กำหนดชำระคืนได้ 1–7 วัน</p>
+        </div>
+        <button type="button" onclick="resetForm()" aria-label="ล้างข้อมูล" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+        </button>
+      </div>
+
+      <form id="zetaForm" class="flex flex-col gap-3.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-light-on-surface">ชื่อ - นามสกุล *</span>
+          <input id="name" type="text" required placeholder="ชื่อจริงและนามสกุล" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-light-on-surface">อายุ (ปี) *</span>
+            <input id="age" type="number" min="17" max="120" required placeholder="17 ปีขึ้นไป" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-light-on-surface">เบอร์โทรศัพท์ *</span>
+            <input id="phone" type="tel" required placeholder="08xxxxxxxx" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-light-on-surface">สถานที่ทำงาน / สถานศึกษา *</span>
+          <input id="work" type="text" required placeholder="ระบุชื่อบริษัท หรือโรงเรียน/มหาวิทยาลัย" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-light-on-surface">รายได้/เดือน (บาท) *</span>
+            <input id="income" type="number" min="0" required placeholder="รายได้สุทธิ" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-light-on-surface">จังหวัด *</span>
+            <select id="address" required onchange="updateRepayPreview()" class="w-full px-3 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="" disabled selected>เลือกจังหวัด</option>
+              <option value="กระบี่">กระบี่</option>
+              <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+              <option value="กาญจนบุรี">กาญจนบุรี</option>
+              <option value="กาฬสินธุ์">กาฬสินธุ์</option>
+              <option value="กำแพงเพชร">กำแพงเพชร</option>
+              <option value="ขอนแก่น">ขอนแก่น</option>
+              <option value="จันทบุรี">จันทบุรี</option>
+              <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
+              <option value="ชลบุรี">ชลบุรี</option>
+              <option value="ชัยนาท">ชัยนาท</option>
+              <option value="ชัยภูมิ">ชัยภูมิ</option>
+              <option value="ชุมพร">ชุมพร</option>
+              <option value="เชียงราย">เชียงราย</option>
+              <option value="เชียงใหม่">เชียงใหม่</option>
+              <option value="ตรัง">ตรัง</option>
+              <option value="ตราด">ตราด</option>
+              <option value="ตาก">ตาก</option>
+              <option value="นครนายก">นครนายก</option>
+              <option value="นครปฐม">นครปฐม</option>
+              <option value="นครพนม">นครพนม</option>
+              <option value="นครราชสีมา">นครราชสีมา</option>
+              <option value="นครศรีธรรมราช">นครศรีธรรมราช</option>
+              <option value="นครสวรรค์">นครสวรรค์</option>
+              <option value="นนทบุรี">นนทบุรี</option>
+              <option value="นราธิวาส">นราธิวาส</option>
+              <option value="น่าน">น่าน</option>
+              <option value="บึงกาฬ">บึงกาฬ</option>
+              <option value="บุรีรัมย์">บุรีรัมย์</option>
+              <option value="ปทุมธานี">ปทุมธานี</option>
+              <option value="ประจวบคีรีขันธ์">ประจวบคีรีขันธ์</option>
+              <option value="ปราจีนบุรี">ปราจีนบุรี</option>
+              <option value="ปัตตานี">ปัตตานี</option>
+              <option value="พระนครศรีอยุธยา">พระนครศรีอยุธยา</option>
+              <option value="พะเยา">พะเยา</option>
+              <option value="พังงา">พังงา</option>
+              <option value="พัทลุง">พัทลุง</option>
+              <option value="พิจิตร">พิจิตร</option>
+              <option value="พิษณุโลก">พิษณุโลก</option>
+              <option value="เพชรบุรี">เพชรบุรี</option>
+              <option value="เพชรบูรณ์">เพชรบูรณ์</option>
+              <option value="แพร่">แพร่</option>
+              <option value="ภูเก็ต">ภูเก็ต</option>
+              <option value="มหาสารคาม">มหาสารคาม</option>
+              <option value="มุกดาหาร">มุกดาหาร</option>
+              <option value="แม่ฮ่องสอน">แม่ฮ่องสอน</option>
+              <option value="ยโสธร">ยโสธร</option>
+              <option value="ยะลา">ยะลา</option>
+              <option value="ร้อยเอ็ด">ร้อยเอ็ด</option>
+              <option value="ระนอง">ระนอง</option>
+              <option value="ระยอง">ระยอง</option>
+              <option value="ราชบุรี">ราชบุรี</option>
+              <option value="ลพบุรี">ลพบุรี</option>
+              <option value="ลำปาง">ลำปาง</option>
+              <option value="ลำพูน">ลำพูน</option>
+              <option value="เลย">เลย</option>
+              <option value="ศรีสะเกษ">ศรีสะเกษ</option>
+              <option value="สกลนคร">สกลนคร</option>
+              <option value="สงขลา">สงขลา</option>
+              <option value="สตูล">สตูล</option>
+              <option value="สมุทรปราการ">สมุทรปราการ</option>
+              <option value="สมุทรสงคราม">สมุทรสงคราม</option>
+              <option value="สมุทรสาคร">สมุทรสาคร</option>
+              <option value="สระแก้ว">สระแก้ว</option>
+              <option value="สระบุรี">สระบุรี</option>
+              <option value="สิงห์บุรี">สิงห์บุรี</option>
+              <option value="สุโขทัย">สุโขทัย</option>
+              <option value="สุพรรณบุรี">สุพรรณบุรี</option>
+              <option value="สุราษฎร์ธานี">สุราษฎร์ธานี</option>
+              <option value="สุรินทร์">สุรินทร์</option>
+              <option value="หนองคาย">หนองคาย</option>
+              <option value="หนองบัวลำภู">หนองบัวลำภู</option>
+              <option value="อ่างทอง">อ่างทอง</option>
+              <option value="อำนาจเจริญ">อำนาจเจริญ</option>
+              <option value="อุดรธานี">อุดรธานี</option>
+              <option value="อุตรดิตถ์">อุตรดิตถ์</option>
+              <option value="อุทัยธานี">อุทัยธานี</option>
+              <option value="อุบลราชธานี">อุบลราชธานี</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-light-on-surface">วันที่ต้องการชำระคืน (1–7 วันหลังวันที่กรอก) *</span>
+          <input id="repay" type="date" required onchange="updateRepayPreview()" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <span id="repayDateHint" class="font-body text-xs text-light-on-surface-variant">เลือกได้ตั้งแต่พรุ่งนี้ถึงอีก 7 วันข้างหน้า</span>
+        </label>
+
+        <label class="flex items-start gap-2 p-3 rounded-lg bg-light-surface-container border border-light-outline-variant cursor-pointer">
+          <input id="consent" type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-light-primary focus:ring-light-primary">
+          <span class="font-body text-xs text-light-on-surface-variant">
+            ฉันยืนยันว่าอายุ 17 ปีขึ้นไป และยินยอมให้ประมวลผลข้อมูลเพื่อการพิจารณา
+          </span>
+        </label>
+
+        <button id="assessBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-sm font-semibold shadow-sm hover:opacity-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+          <span>ประเมินคุณสมบัติ</span>
+        </button>
+      </form>
+
+      <section id="result" class="p-4 rounded-xl bg-light-surface-container border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <span role="status" id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <span id="statusText">รอการประเมิน</span>
+        </span>
+
+        <div class="w-full py-3 px-4 rounded-lg bg-light-surface border border-light-outline-variant">
+          <span class="font-label text-xs text-light-on-surface-variant block">วงเงินสูงสุดที่อนุมัติ (สูงสุด ฿10,000)</span>
+          <div id="amount" class="font-display text-[30px] font-bold text-light-primary tabular-nums">-</div>
+        </div>
+
+        <div id="repaymentBreakdownBox" class="w-full p-3.5 rounded-lg bg-light-surface border border-light-outline-variant text-left flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-xs font-semibold text-light-primary">คำนวณยอดที่ต้องชำระคืนตามยอดที่ขอ</span>
+            <span id="summaryDaysBadge" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-[11px]">ระยะเวลา - วัน</span>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-[11px] text-light-on-surface-variant">ยอดเงินต้นที่ต้องการขอ/คำนวณ (100 – 10,000 บาท)</span>
+            <input id="calcPrincipalInput" type="number" min="100" max="10000" step="10" value="300" oninput="onCalcPrincipalInput()" class="w-full px-3 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-title text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+
+          <div class="flex justify-between text-xs text-light-on-surface-variant">
+            <span>ยอดเงินต้นที่คำนวณ:</span>
+            <strong id="summaryPrincipal" class="text-light-on-surface tabular-nums">฿300</strong>
+          </div>
+          <div class="flex justify-between text-xs text-light-on-surface-variant">
+            <span>อัตราดอกเบี้ยตามระยะเวลา:</span>
+            <strong id="summaryRate" class="text-light-on-surface tabular-nums">0%</strong>
+          </div>
+          <div class="flex justify-between text-xs text-light-on-surface-variant">
+            <span>ดอกเบี้ยที่ต้องจ่าย:</span>
+            <strong id="summaryInterest" class="text-warning tabular-nums">฿0</strong>
+          </div>
+          <div class="flex justify-between items-baseline pt-1.5 border-t border-light-outline-variant">
+            <span class="font-label text-xs font-semibold text-light-on-surface">ยอดรวมที่ต้องชำระคืน:</span>
+            <strong id="summaryTotalRepay" class="font-headline text-lg font-bold text-success tabular-nums">฿0</strong>
+          </div>
+        </div>
+
+        <p id="detail" class="font-body text-sm text-light-on-surface-variant">
+          กรอกข้อมูลด้านบนและเลือกวันชำระคืน (1–7 วัน) แล้วกดประเมินคุณสมบัติ
+        </p>
+        <p id="days" class="font-label text-xs text-light-on-surface-variant"></p>
+
+        <label id="termsAgreeBox" class="w-full flex items-start gap-2.5 p-3 rounded-lg bg-light-surface border border-light-outline-variant text-left cursor-pointer">
+          <input id="agreeRepaymentBtn" type="checkbox" onchange="onAgreeRepaymentChange()" class="mt-0.5 w-4 h-4 rounded text-success focus:ring-success">
+          <span class="font-body text-xs text-light-on-surface">
+            <strong class="text-light-on-surface">กดยอมรับเงื่อนไขการชำระคืน:</strong> ข้าพเจ้ารับทราบยอดเงินต้น อัตราดอกเบี้ย และยอดรวมที่ต้องชำระคืนตามวันกำหนด และตกลงยอมรับเงื่อนไขร่วมกัน
+          </span>
+        </label>
+
+        <div class="w-full grid grid-cols-1 gap-2 pt-1">
+          <button id="nextStepBtn" type="button" onclick="goNextStep()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-light-primary text-light-on-primary font-label text-sm font-semibold hover:opacity-95">
+            <span>ดำเนินการขั้นต่อไป</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button type="button" onclick="showToast('คัดลอกสรุปผลการประเมินและยอดชำระคืนแล้ว')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-sm font-semibold hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">content_copy</span>
+            <span>คัดลอกสรุปผล</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-2">
+      <p class="font-label text-xs text-light-on-surface-variant">ZETA © 2026 • ระบบประเมินและจัดเก็บข้อมูล</p>
+    </footer>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzI4vOwVcV2ROXrDu6bS2FvcFR9hQifsMp8F6Mf0_R5LIXE1NwV49BSyG8KjBn41qRg/exec";
+    const MAX_LOAN_LIMIT = 10000;
+    const CHIANG_RAI_BONUS = 250;
+
+    let isDuplicateBlocked = false;
+    let lastAssessedLimit = 0;
+    let userCustomCalcPrincipal = null;
+
+    function isRejectedStatus(record) {
+      if (!record || typeof record !== "object") return false;
+      const st = String(record.status || "").trim();
+      return st.includes("ปฏิเสธ");
+    }
+
+    function toLocalDateInputString(offsetDays) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + Number(offsetDays || 0));
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getRepayDaysFromToday(dateStr) {
+      if (!dateStr) return null;
+      const parts = String(dateStr).split("-");
+      if (parts.length !== 3) return null;
+      const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      target.setHours(0, 0, 0, 0);
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      return Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    }
+
+    function computeBaseLimitByAgeAndIncome(age, income) {
+      const a = Number(age) || 0;
+      const inc = Number(income) || 0;
+      if (a < 17) return 0;
+
+      if (a === 17) {
+        if (inc >= 10000) return 500;
+        if (inc >= 8000) return 400;
+        if (inc >= 5000) return 300;
+        return 0;
+      }
+
+      if (inc >= 18000) return 750;
+      if (inc >= 9000) return 500;
+      if (inc >= 6000) return 400;
+      return 0;
+    }
+
+    function evaluateCreditLimit(age, income, province) {
+      const baseLimit = computeBaseLimitByAgeAndIncome(age, income);
+      if (baseLimit <= 0) {
+        return { limit: 0, baseLimit: 0, bonus: 0, isChiangRai: false };
+      }
+      const prov = String(province || "").trim();
+      const isChiangRai = prov.includes("เชียงราย");
+      const bonus = isChiangRai ? CHIANG_RAI_BONUS : 0;
+      const totalLimit = Math.min(MAX_LOAN_LIMIT, baseLimit + bonus);
+      return { limit: totalLimit, baseLimit, bonus, isChiangRai };
+    }
+
+    function calculateInterestRatePercent(principal, days) {
+      const p = Math.max(100, Math.min(MAX_LOAN_LIMIT, Number(principal) || 100));
+      const d = Math.max(1, Math.min(7, Number(days) || 1));
+
+      const rateAt100 = 20 + (d - 1) * 12.5;
+      const rateAt1000 = 25 + (d - 1) * 12.5;
+
+      const ratio = Math.min(1, Math.max(0, (p - 100) / (1000 - 100)));
+      const rate = rateAt100 + ratio * (rateAt1000 - rateAt100);
+      return Number(rate.toFixed(4));
+    }
+
+    function calculateRepaymentDetails(principal, days) {
+      const p = Math.max(0, Math.min(MAX_LOAN_LIMIT, Number(principal) || 0));
+      const d = Number(days) || 0;
+      if (p <= 0 || d < 1 || d > 7) {
+        return {
+          days: d,
+          ratePercent: 0,
+          interest: 0,
+          totalRepayment: p
+        };
+      }
+      const ratePercent = calculateInterestRatePercent(p, d);
+      const interest = Number(((p * ratePercent) / 100).toFixed(2));
+      const totalRepayment = Number((p + interest).toFixed(2));
+      return { days: d, ratePercent, interest, totalRepayment };
+    }
+
+    function formatMoney(num) {
+      const n = Number(num) || 0;
+      return "฿" + n.toLocaleString("th-TH", {
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    (function initDateBounds() {
+      const repayInput = document.getElementById("repay");
+      const minDateStr = toLocalDateInputString(1);
+      const maxDateStr = toLocalDateInputString(7);
+      repayInput.min = minDateStr;
+      repayInput.max = maxDateStr;
+      repayInput.value = minDateStr;
+      document.getElementById("repayDateHint").textContent = `เลือกได้ตั้งแต่ ${minDateStr} ถึง ${maxDateStr} (1–7 วันนับจากวันนี้)`;
+    })();
+
+    function getActivePrincipalForCalc() {
+      if (userCustomCalcPrincipal !== null && userCustomCalcPrincipal > 0) {
+        return Math.min(MAX_LOAN_LIMIT, Math.max(100, userCustomCalcPrincipal));
+      }
+      if (lastAssessedLimit > 0) {
+        return Math.min(MAX_LOAN_LIMIT, lastAssessedLimit);
+      }
+      return 300;
+    }
+
+    function onCalcPrincipalInput() {
+      const raw = Number(document.getElementById("calcPrincipalInput").value);
+      if (Number.isFinite(raw) && raw > 0) {
+        userCustomCalcPrincipal = Math.min(MAX_LOAN_LIMIT, Math.max(100, raw));
+      } else {
+        userCustomCalcPrincipal = null;
+      }
+      updateRepayPreview();
+    }
+
+    function updateRepayPreview() {
+      const repayVal = document.getElementById("repay").value;
+      const diffDays = getRepayDaysFromToday(repayVal);
+      const principalForPreview = getActivePrincipalForCalc();
+      const inputEl = document.getElementById("calcPrincipalInput");
+      if (document.activeElement !== inputEl) {
+        inputEl.value = principalForPreview;
+      }
+
+      if (diffDays === null) {
+        document.getElementById("summaryDaysBadge").textContent = "ระยะเวลา - วัน";
+        document.getElementById("summaryPrincipal").textContent = formatMoney(principalForPreview);
+        document.getElementById("summaryRate").textContent = "0%";
+        document.getElementById("summaryInterest").textContent = "฿0";
+        document.getElementById("summaryTotalRepay").textContent = formatMoney(principalForPreview);
+        return;
+      }
+
+      if (diffDays < 1 || diffDays > 7) {
+        document.getElementById("summaryDaysBadge").textContent = `อยู่นอกเกณฑ์ (${diffDays} วัน)`;
+        document.getElementById("summaryPrincipal").textContent = formatMoney(principalForPreview);
+        document.getElementById("summaryRate").textContent = "-";
+        document.getElementById("summaryInterest").textContent = "-";
+        document.getElementById("summaryTotalRepay").textContent = "-";
+        document.getElementById("days").textContent = "ต้องเลือกวันชำระคืนระหว่าง 1 ถึง 7 วันนับจากวันที่กรอกเท่านั้น";
+        return;
+      }
+
+      const info = calculateRepaymentDetails(principalForPreview, diffDays);
+      document.getElementById("summaryDaysBadge").textContent = `ระยะเวลา ${diffDays} วัน`;
+      document.getElementById("summaryPrincipal").textContent = formatMoney(principalForPreview);
+      document.getElementById("summaryRate").textContent = `${info.ratePercent}%`;
+      document.getElementById("summaryInterest").textContent = formatMoney(info.interest);
+      document.getElementById("summaryTotalRepay").textContent = formatMoney(info.totalRepayment);
+      document.getElementById("days").textContent = `ครบกำหนดชำระในอีก ${diffDays} วัน (ดอกเบี้ย ${info.ratePercent}% รวมคืน ${formatMoney(info.totalRepayment)})`;
+    }
+
+    function onAgreeRepaymentChange() {
+      const agreed = document.getElementById("agreeRepaymentBtn").checked;
+      if (agreed) {
+        showToast("กดยินยอมรับยอดและเงื่อนไขการชำระคืนแล้ว");
+      }
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/[^0-9]/g, "");
+    }
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+    function toNum(val) {
+      const n = Number(String(val ?? 0).replace(/[^0-9.-]+/g, ""));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function canReborrow(record) {
+      if (!record || typeof record !== "object") return false;
+      if (isRejectedStatus(record)) return false;
+      const status = String(record.status || "").trim();
+      if (status === "อนุมัติแล้ว" || status === "อนุญาตเพิ่มวงเงิน" || status === "ขอเพิ่มวงเงินได้") return true;
+      const limit = toNum(record.limit);
+      const requested = toNum(record.requested);
+      if (limit > 0 && limit > requested) return true;
+      return false;
+    }
+
+    function findExistingLocally(phone, name) {
+      const targetPhone = normalizePhone(phone);
+      const targetName = normalizeName(name);
+      if (!targetPhone && (!targetName || targetName === "-")) return null;
+      try {
+        const apps = JSON.parse(localStorage.getItem("zeta_applications") || "[]");
+        const found = apps.find(a =>
+          (targetPhone && normalizePhone(a.phone) === targetPhone) ||
+          (targetName && normalizeName(a.name) === targetName)
+        );
+        if (found) return found;
+
+        const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "null");
+        if (draft && (
+          (targetPhone && normalizePhone(draft.phone) === targetPhone) ||
+          (targetName && normalizeName(draft.name) === targetName)
+        )) {
+          return draft;
+        }
+      } catch (err) {}
+      return null;
+    }
+
+    async function checkExistingRegistration(phone, name) {
+      try {
+        const url = `${SCRIPT_URL}?action=checkRegistration&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (data && data.exists && data.record) {
+          return data.record;
+        }
+      } catch (err) {}
+      return findExistingLocally(phone, name);
+    }
+
+    function showDuplicateWarning(record, fallbackDraft) {
+      isDuplicateBlocked = false;
+      const effectiveLimit = Math.min(MAX_LOAN_LIMIT, Math.max(toNum(record && record.limit), toNum(fallbackDraft && fallbackDraft.limit)));
+      if (effectiveLimit > 0) {
+        lastAssessedLimit = effectiveLimit;
+        if (userCustomCalcPrincipal === null) userCustomCalcPrincipal = effectiveLimit;
+      }
+
+      document.getElementById("historyCard").hidden = false;
+      document.getElementById("quickReborrowBtn").hidden = false;
+      document.getElementById("historyId").textContent = (record && record.id) || (fallbackDraft && fallbackDraft.id) || "-";
+      document.getElementById("historyName").textContent = (record && record.name) || (fallbackDraft && fallbackDraft.name) || "-";
+      document.getElementById("historyPhone").textContent = (record && record.phone) || (fallbackDraft && fallbackDraft.phone) || "-";
+      document.getElementById("historyLimit").textContent = formatMoney(effectiveLimit);
+      document.getElementById("historyStatusBadge").textContent = "อย่ากรอกซ้ำ";
+      document.getElementById("historyStatusText").textContent = (record && record.status) || "มีข้อมูลในระบบแล้ว";
+      document.getElementById("historyDescText").textContent = "อย่ากรอกซ้ำ รายการนี้มีข้อมูลอยู่ในระบบแล้ว สามารถกรอกข้อมูลหรือดำเนินการต่อได้";
+
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      showToast("อย่ากรอกซ้ำ");
+    }
+
+    function applyReborrowAvailableUI(record, fallbackDraft) {
+      isDuplicateBlocked = false;
+      const effectiveLimit = Math.min(MAX_LOAN_LIMIT, Math.max(toNum(record.limit), toNum(fallbackDraft && fallbackDraft.limit)));
+      lastAssessedLimit = effectiveLimit;
+      if (effectiveLimit > 0 && userCustomCalcPrincipal === null) {
+        userCustomCalcPrincipal = effectiveLimit;
+      }
+      const statusText = String(record.status || "อนุมัติแล้ว").trim();
+
+      document.getElementById("historyCard").hidden = false;
+      document.getElementById("quickReborrowBtn").hidden = false;
+      document.getElementById("historyId").textContent = record.id || (fallbackDraft && fallbackDraft.id) || "-";
+      document.getElementById("historyName").textContent = record.name || (fallbackDraft && fallbackDraft.name) || "-";
+      document.getElementById("historyPhone").textContent = record.phone || (fallbackDraft && fallbackDraft.phone) || "-";
+      document.getElementById("historyLimit").textContent = formatMoney(effectiveLimit);
+      document.getElementById("historyStatusBadge").textContent = statusText;
+      document.getElementById("historyStatusBadge").className = "px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-xs";
+      document.getElementById("historyStatusText").textContent = statusText;
+      document.getElementById("historyDescText").textContent = "อย่ากรอกซ้ำ บัญชีนี้มีข้อมูลอยู่แล้ว สามารถเบิกวงเงินใหม่ได้เลย";
+
+      document.getElementById("statusText").textContent = statusText;
+      document.getElementById("amount").textContent = effectiveLimit > 0 ? formatMoney(effectiveLimit) : "-";
+      document.getElementById("detail").textContent = `วงเงินสูงสุดที่ได้รับอนุมัติคือ ${formatMoney(effectiveLimit)} กดเบิกวงเงินใหม่ได้เลย`;
+      updateRepayPreview();
+
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+      try {
+        const mergedDraft = {
+          ...(fallbackDraft || {}),
+          id: record.id || (fallbackDraft && fallbackDraft.id) || ("ZETA-" + Date.now().toString().slice(-6)),
+          name: record.name || (fallbackDraft && fallbackDraft.name) || "",
+          phone: record.phone || (fallbackDraft && fallbackDraft.phone) || "",
+          age: record.age || (fallbackDraft && fallbackDraft.age) || 0,
+          work: record.work || (fallbackDraft && fallbackDraft.work) || "",
+          income: toNum(record.income) || toNum(fallbackDraft && fallbackDraft.income),
+          province: record.province || (fallbackDraft && fallbackDraft.province) || "",
+          repay: document.getElementById("repay").value || record.repay || (fallbackDraft && fallbackDraft.repay) || "",
+          limit: effectiveLimit,
+          requested: getActivePrincipalForCalc(),
+          status: statusText
+        };
+        localStorage.setItem("zeta_draft_applicant", JSON.stringify(mergedDraft));
+      } catch (err) {}
+    }
+
+    (async function restoreSavedApplicant() {
+      updateRepayPreview();
+      try {
+        const savedDraft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "null");
+        if (!savedDraft || (!savedDraft.phone && !savedDraft.name)) return;
+        const latest = await checkExistingRegistration(savedDraft.phone || "", savedDraft.name || "");
+        const rec = latest || savedDraft;
+        if (isRejectedStatus(rec)) {
+          showDuplicateWarning(rec, savedDraft);
+        } else if (canReborrow(rec)) {
+          applyReborrowAvailableUI(rec, savedDraft);
+        }
+      } catch (err) {}
+    })();
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2600);
+    }
+
+    function resetForm() {
+      document.getElementById("zetaForm").reset();
+      document.getElementById("agreeRepaymentBtn").checked = false;
+      lastAssessedLimit = 0;
+      userCustomCalcPrincipal = null;
+      const minDateStr = toLocalDateInputString(1);
+      const maxDateStr = toLocalDateInputString(7);
+      document.getElementById("repay").min = minDateStr;
+      document.getElementById("repay").max = maxDateStr;
+      document.getElementById("repay").value = minDateStr;
+
+      isDuplicateBlocked = false;
+      document.getElementById("historyCard").hidden = true;
+      document.getElementById("quickReborrowBtn").hidden = true;
+      document.getElementById("statusText").textContent = "รอการประเมิน";
+      document.getElementById("amount").textContent = "-";
+      document.getElementById("detail").textContent = "กรอกข้อมูลด้านบนและเลือกวันชำระคืน (1–7 วัน) แล้วกดประเมินคุณสมบัติ";
+      updateRepayPreview();
+
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      showToast("ล้างข้อมูลแบบฟอร์มเรียบร้อยแล้ว");
+    }
+
+    function goNextStep() {
+      if (lastAssessedLimit <= 0) {
+        showToast("กรุณากดประเมินคุณสมบัติและผ่านเกณฑ์ก่อนดำเนินการขั้นต่อไป");
+        return;
+      }
+      if (!document.getElementById("agreeRepaymentBtn").checked) {
+        showToast("กรุณากดยินยอมรับยอดและเงื่อนไขการชำระคืนก่อนดำเนินการขั้นต่อไป");
+        return;
+      }
+      try {
+        const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "{}");
+        const chosenRequested = Math.min(lastAssessedLimit, getActivePrincipalForCalc());
+        const days = Math.max(1, Math.min(7, Number(draft.repayDays || getRepayDaysFromToday(document.getElementById("repay").value) || 1) || 1));
+        const info = calculateRepaymentDetails(chosenRequested, days);
+        localStorage.setItem("zeta_draft_applicant", JSON.stringify({
+          ...draft,
+          limit: lastAssessedLimit,
+          requested: chosenRequested,
+          repayDays: days,
+          interestRate: info.ratePercent,
+          interestAmount: info.interest,
+          totalRepayment: info.totalRepayment
+        }));
+      } catch (err) {}
+      window.location.href = "./documents.html";
+    }
+
+    async function syncDraftToSheet(draft) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "draft", ...draft })
+        });
+        return await res.json();
+      } catch (err) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "draft", ...draft })
+          });
+          return { ok: true };
+        } catch (e) {
+          return { ok: false };
+        }
+      }
+    }
+
+    document.getElementById("zetaForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const assessBtn = document.getElementById("assessBtn");
+      assessBtn.disabled = true;
+
+      const nameVal = document.getElementById("name").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim();
+      const age = Number(document.getElementById("age").value);
+      const income = Number(document.getElementById("income").value);
+      const province = document.getElementById("address").value.trim();
+      const workVal = document.getElementById("work").value.trim();
+      const repayVal = document.getElementById("repay").value;
+      const repayDays = getRepayDaysFromToday(repayVal);
+
+      const isDateValid = repayDays !== null && repayDays >= 1 && repayDays <= 7;
+      const evalResult = evaluateCreditLimit(age, income, province);
+      let limit = 0;
+      let status = "ไม่เข้าเกณฑ์";
+      let detail = "อายุหรือรายได้ยังไม่ถึงเกณฑ์ขั้นต่ำที่กำหนด";
+
+      if (!isDateValid) {
+        limit = 0;
+        status = "ไม่เข้าเกณฑ์ (วันชำระคืนไม่อยู่ใน 1–7 วัน)";
+        detail = "ต้องเลือกวันชำระคืนเป็นวันพรุ่งนี้หรือไม่เกิน 7 วันนับจากวันที่กรอก เพื่อคำนวณระยะเวลาชำระคืน";
+      } else if (evalResult.limit > 0) {
+        limit = evalResult.limit;
+        if (evalResult.isChiangRai) {
+          status = "ผ่านเกณฑ์ (เขตเชียงราย +฿250)";
+          detail = `วงเงินฐาน ${formatMoney(evalResult.baseLimit)} + โบนัสเขตเชียงราย ${formatMoney(evalResult.bonus)} = ${formatMoney(limit)}`;
+        } else {
+          status = "ผ่านเกณฑ์";
+          detail = age === 17
+            ? `อายุ 17 ปี ได้รับวงเงินสูงสุด ${formatMoney(limit)} ตามเกณฑ์รายได้`
+            : `อายุ 18 ปีขึ้นไป ได้รับวงเงินสูงสุด ${formatMoney(limit)} ตามเกณฑ์รายได้`;
+        }
+      }
+
+      lastAssessedLimit = limit;
+      if (limit > 0) {
+        userCustomCalcPrincipal = Math.min(limit, getActivePrincipalForCalc());
+      }
+      const calcPrincipal = limit > 0 ? Math.min(limit, getActivePrincipalForCalc()) : getActivePrincipalForCalc();
+      const repayInfo = calculateRepaymentDetails(calcPrincipal, isDateValid ? repayDays : 0);
+
+      const recordId = "ZETA-" + Date.now().toString().slice(-6);
+      const draft = {
+        id: recordId,
+        name: nameVal,
+        age,
+        phone: phoneVal,
+        work: workVal,
+        income,
+        province,
+        limit,
+        requested: limit > 0 ? calcPrincipal : 0,
+        status,
+        repay: repayVal,
+        repayDays: isDateValid ? repayDays : 0,
+        interestRate: limit > 0 && isDateValid ? repayInfo.ratePercent : 0,
+        interestAmount: limit > 0 && isDateValid ? repayInfo.interest : 0,
+        totalRepayment: limit > 0 && isDateValid ? repayInfo.totalRepayment : 0
+      };
+
+      const existing = await checkExistingRegistration(phoneVal, nameVal);
+      if (existing) {
+        if (isRejectedStatus(existing)) {
+          showDuplicateWarning(existing, draft);
+          assessBtn.disabled = false;
+          return;
+        }
+        if (canReborrow(existing)) {
+          applyReborrowAvailableUI(existing, draft);
+          showToast("อย่ากรอกซ้ำ มีข้อมูลอยู่แล้ว สามารถเบิกวงเงินใหม่ได้เลย");
+          assessBtn.disabled = false;
+          return;
+        }
+        showDuplicateWarning(existing, draft);
+      } else {
+        isDuplicateBlocked = false;
+        document.getElementById("historyCard").hidden = true;
+        document.getElementById("quickReborrowBtn").hidden = true;
+      }
+
+      document.getElementById("statusText").textContent = status;
+      document.getElementById("amount").textContent = limit > 0 ? formatMoney(limit) : "-";
+      document.getElementById("detail").textContent = detail;
+
+      if (limit > 0 && isDateValid) {
+        document.getElementById("summaryDaysBadge").textContent = `ระยะเวลา ${repayDays} วัน`;
+        document.getElementById("summaryPrincipal").textContent = formatMoney(calcPrincipal);
+        document.getElementById("summaryRate").textContent = `${repayInfo.ratePercent}%`;
+        document.getElementById("summaryInterest").textContent = formatMoney(repayInfo.interest);
+        document.getElementById("summaryTotalRepay").textContent = formatMoney(repayInfo.totalRepayment);
+        document.getElementById("days").textContent = `ครบกำหนดชำระใน ${repayDays} วัน • ยอดที่ต้องชำระคืน ${formatMoney(repayInfo.totalRepayment)}`;
+      } else {
+        updateRepayPreview();
+      }
+
+      try {
+        localStorage.setItem("zeta_draft_applicant", JSON.stringify(draft));
+      } catch (err) {}
+
+      await syncDraftToSheet(draft);
+
+      assessBtn.disabled = false;
+      if (!existing) {
+        showToast(limit > 0 ? "ประเมินสำเร็จ ตรวจสอบยอดที่ต้องชำระคืนและกดยินยอม" : "ประเมินเสร็จสิ้น โปรดตรวจสอบเงื่อนไข");
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZETA — ระบบหลังบ้าน Admin (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-lavender': '#A16CC5',
+        'brand-blossom': '#F8C7DF',
+        'brand-sky': '#C4E8FF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#78459B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3DAFF',
+        'light-on-primary-container': '#2F004C',
+        'light-secondary': '#795367',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FECCE4',
+        'light-on-secondary-container': '#462638',
+        'light-tertiary': '#3E6073',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#0D3446',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F3FF',
+        'light-on-background': '#22162F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EEDCFD',
+        'light-surface-container-low': '#FDFBFF',
+        'light-surface-container': '#F7EFFF',
+        'light-surface-container-high': '#F1E3FF',
+        'light-surface-container-highest': '#E7D4FA',
+        'light-on-surface': '#22162F',
+        'light-on-surface-variant': '#5C4F6B',
+        'light-outline': '#8B7D9B',
+        'light-outline-variant': '#E4D5F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Prompt"', 'sans-serif'],
+        'label': ['"Prompt"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto px-4 py-4 gap-4">
+    <div id="toast" class="fixed bottom-4 left-4 right-4 z-50 hidden items-center gap-2 bg-light-on-surface text-light-surface px-4 py-3 rounded-lg shadow-lg">
+      <span class="material-symbols-outlined text-brand-blossom text-[18px]" aria-hidden="true">verified</span>
+      <span id="toast-text" class="font-label text-xs">แจ้งเตือน</span>
+    </div>
+
+    <header class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div>
+          <p class="font-label text-xs text-light-primary">ADMIN CONSOLE</p>
+          <h1 class="font-headline text-[22px] font-bold text-light-on-surface">หลังบ้าน ZETA</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="fetchRecordsFromSheet(true)" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-md bg-light-surface border border-light-outline-variant text-light-primary font-label text-xs hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>
+          <span>รีเฟรช</span>
+        </button>
+        <button type="button" onclick="lockAdmin()" class="inline-flex items-center gap-1 px-3 py-2 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-xs hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+          <span>ล็อกหน้าจอ</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="adminLockGate" class="bg-light-surface border border-light-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+        </div>
+        <div>
+          <h2 class="font-title text-base font-semibold text-light-on-surface">พื้นที่เฉพาะเจ้าของระบบเท่านั้น</h2>
+          <p class="font-body text-xs text-light-on-surface-variant">กรุณากรอกรหัสผ่านผู้ดูแลเพื่อดูข้อมูลผู้สมัคร</p>
+        </div>
+      </div>
+      <form id="unlockForm" class="flex flex-col gap-2">
+        <input id="adminPinInput" type="password" required placeholder="กรอกรหัสผ่านผู้ดูแลระบบ" class="w-full px-4 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        <p id="pinError" class="hidden font-label text-xs text-light-error">รหัสผ่านไม่ถูกต้อง</p>
+        <button type="submit" class="w-full py-3 rounded-lg bg-light-primary text-light-on-primary font-label text-sm font-semibold hover:opacity-95">
+          <span>ปลดล็อกเข้าสู่หลังบ้าน</span>
+        </button>
+      </form>
+    </section>
+
+    <div id="adminContent" class="hidden flex-col gap-4">
+      <section class="bg-light-surface border border-light-outline-variant rounded-xl p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-sm font-semibold text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">key</span>
+            ตั้งค่าความปลอดภัย
+          </span>
+          <button type="button" onclick="togglePasscodePanel()" class="px-3 py-1.5 rounded-md bg-light-surface-container text-light-primary font-label text-xs hover:bg-light-surface-container-high">
+            <span>เปลี่ยนรหัสผ่าน</span>
+          </button>
+        </div>
+        <form id="changePasscodeForm" class="hidden flex-col gap-1.5 pt-2 border-t border-light-outline-variant">
+          <input id="newPasscode" type="password" required minlength="4" placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" class="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <input id="confirmPasscode" type="password" required minlength="4" placeholder="ยืนยันรหัสผ่านใหม่" class="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <p id="passcodeMismatch" class="hidden font-label text-xs text-light-error">รหัสผ่านใหม่ไม่ตรงกัน</p>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-sm font-semibold hover:opacity-95">
+            <span>บันทึกรหัสผ่านใหม่</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="grid grid-cols-2 gap-2">
+        <div class="bg-light-surface border border-light-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <span class="font-label text-xs text-light-on-surface-variant">ผู้สมัครทั้งหมด</span>
+          <span id="stat-total" class="font-headline text-xl font-semibold text-light-primary tabular-nums">0 ราย</span>
+        </div>
+        <div class="bg-warning-container border border-light-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <span class="font-label text-xs text-on-warning-container">รอตรวจสอบ</span>
+          <span id="stat-pending" class="font-headline text-xl font-semibold text-on-warning-container tabular-nums">0 ราย</span>
+        </div>
+        <div class="bg-success-container border border-light-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <span class="font-label text-xs text-on-success-container">อนุมัติแล้ว</span>
+          <span id="stat-approved" class="font-headline text-xl font-semibold text-on-success-container tabular-nums">0 ราย</span>
+        </div>
+        <div class="bg-light-tertiary-container border border-light-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <span class="font-label text-xs text-light-on-tertiary-container">ยอดขอรับรวม</span>
+          <span id="stat-amount" class="font-headline text-xl font-semibold text-light-on-tertiary-container tabular-nums">฿0</span>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+          <input id="searchInput" type="search" oninput="renderList()" placeholder="ค้นหาชื่อ, เบอร์โทร, เลขบัญชี, รหัสอ้างอิง..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-sm placeholder:text-light-outline focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+        <select id="statusFilter" onchange="renderList()" class="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-label text-sm font-semibold text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <option value="all">สถานะทั้งหมด</option>
+          <option value="รอตรวจสอบ">รอตรวจสอบ</option>
+          <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+          <option value="ปฏิเสธคำขอ">ปฏิเสธคำขอ</option>
+        </select>
+      </section>
+
+      <main id="recordsList" class="flex flex-col gap-4"></main>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzI4vOwVcV2ROXrDu6bS2FvcFR9hQifsMp8F6Mf0_R5LIXE1NwV49BSyG8KjBn41qRg/exec";
+
+    let records = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem("zeta_applications") || "[]");
+      if (Array.isArray(saved)) records = saved;
+    } catch (err) {}
+
+    function toNum(val) {
+      const n = Number(String(val ?? 0).replace(/[^0-9.-]+/g, ""));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function extractReceiveChannel(item) {
+      const direct = String(item.receiveChannel ?? item.ช่องทางรับเงิน ?? "").trim();
+      if (direct && direct !== "-") return direct;
+      const addr = String(item.address ?? item.ที่อยู่ ?? "");
+      const marker = "| ช่องทางรับเงิน:";
+      const idx = addr.indexOf(marker);
+      if (idx >= 0) {
+        return addr.slice(idx + marker.length).trim();
+      }
+      return "-";
+    }
+
+    function normalizeRecord(item, idx) {
+      if (!item || typeof item !== "object") {
+        return {
+          id: "rec_" + idx,
+          displayId: "ZETA-" + (idx + 1),
+          name: "ไม่ระบุชื่อ",
+          age: "-",
+          phone: "-",
+          province: "-",
+          income: 0,
+          requested: 0,
+          limit: 0,
+          totalRepayment: 0,
+          receiveChannel: "-",
+          stage: "",
+          status: "รอตรวจสอบ",
+          doc1Url: "",
+          doc2Url: "",
+          doc3Url: ""
+        };
+      }
+      const rawId = item.id ?? item.รหัสอ้างอิง ?? item.code ?? ("ZETA-" + (idx + 1));
+      const cleanId = String(rawId || ("ZETA-" + (idx + 1))).replace(/[^a-zA-Z0-9_-]/g, "_") + "_" + idx;
+      return {
+        id: cleanId,
+        displayId: String(rawId || ("ZETA-" + (idx + 1))),
+        name: String(item.name ?? item.ชื่อ ?? item.fullName ?? "ไม่ระบุชื่อ"),
+        age: String(item.age ?? item.อายุ ?? "-"),
+        phone: String(item.phone ?? item.เบอร์โทร ?? item.tel ?? "-"),
+        province: String(item.province ?? item.จังหวัด ?? "-"),
+        income: toNum(item.income ?? item.รายได้ ?? 0),
+        requested: toNum(item.requested ?? item.ยอดขอรับ ?? item.amount ?? 0),
+        limit: toNum(item.limit ?? item.วงเงินสูงสุด ?? 0),
+        totalRepayment: toNum(item.totalRepayment ?? item.ยอดชำระคืน ?? 0),
+        receiveChannel: extractReceiveChannel(item),
+        stage: String(item.stage ?? ""),
+        status: String(item.status ?? item.สถานะ ?? "รอตรวจสอบ").trim(),
+        doc1Url: String(item.doc1url ?? item.doc1Url ?? item.doc1Image ?? item.doc1 ?? ""),
+        doc2Url: String(item.doc2url ?? item.doc2Url ?? item.doc2Image ?? item.doc2 ?? ""),
+        doc3Url: String(item.doc3url ?? item.doc3Url ?? item.doc3Image ?? item.doc3 ?? "")
+      };
+    }
+
+    function syncRejectedBlacklistCache(list) {
+      try {
+        const rejectedList = (list || [])
+          .filter(r => r.status === "ปฏิเสธคำขอ")
+          .map(r => ({
+            phone: String(r.phone || "").replace(/[^0-9]/g, ""),
+            name: String(r.name || "").trim().replace(/\s+/g, " ").toLowerCase()
+          }));
+        localStorage.setItem("zeta_rejected_blacklist", JSON.stringify(rejectedList));
+      } catch (err) {}
+    }
+
+    async function fetchRecordsFromSheet(notify = false) {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        const rawList = Array.isArray(data)
+          ? data
+          : (Array.isArray(data?.data) ? data.data : (Array.isArray(data?.records) ? data.records : null));
+
+        if (Array.isArray(rawList)) {
+          if (rawList.length > 0 || notify) {
+            records = rawList.map((item, idx) => normalizeRecord(item, idx));
+            try { localStorage.setItem("zeta_applications", JSON.stringify(records)); } catch (e) {}
+            syncRejectedBlacklistCache(records);
+          }
+
+          if (notify) {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("statusFilter").value = "all";
+          }
+
+          renderList();
+          if (notify) {
+            showToast(`ซิงก์ข้อมูลจาก Google Sheet แล้ว (${records.length} รายการ)`);
+          }
+        } else if (notify) {
+          showToast("เชื่อมต่อชีตแล้ว แต่ไม่พบอาร์เรย์รายการข้อมูล");
+        }
+      } catch (err) {
+        if (notify) showToast("ดึงข้อมูลจากชีตไม่สำเร็จ: " + (err && err.message ? err.message : "ตรวจสอบการเชื่อมต่อ"));
+      }
+    }
+
+    async function postActionToSheet(payload) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        return Boolean(data && data.ok);
+      } catch (err) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+    }
+
+    async function syncStatusToSheet(id, status) {
+      const target = records.find(x => x.id === id);
+      return postActionToSheet({
+        action: "updateStatus",
+        id: target ? target.displayId : id,
+        phone: target ? target.phone : "",
+        name: target ? target.name : "",
+        status
+      });
+    }
+
+    async function syncLimitToSheet(id, limit) {
+      const target = records.find(x => x.id === id);
+      return postActionToSheet({
+        action: "setLimit",
+        id: target ? target.displayId : id,
+        phone: target ? target.phone : "",
+        name: target ? target.name : "",
+        limit
+      });
+    }
+
+    async function syncClearLoanAfterRepaymentToSheet(record) {
+      return postActionToSheet({
+        action: "clearLoanAfterRepayment",
+        id: record.displayId || record.id,
+        phone: record.phone || "",
+        name: record.name || "",
+        limit: toNum(record.limit)
+      });
+    }
+
+    function syncDraftCacheIfSameApplicant(record, nextLimit, clearedLoan = false) {
+      try {
+        const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "null");
+        if (!draft) return;
+        const sameId = draft.id && record.displayId && String(draft.id) === String(record.displayId);
+        const samePhone = draft.phone && record.phone && String(draft.phone).replace(/[^0-9]/g, "") === String(record.phone).replace(/[^0-9]/g, "");
+        if (sameId || samePhone) {
+          const updated = {
+            ...draft,
+            limit: nextLimit,
+            status: clearedLoan ? "อนุมัติแล้ว" : (draft.status || "อนุมัติแล้ว")
+          };
+          if (clearedLoan) {
+            updated.requested = 0;
+            updated.repay = "-";
+            updated.repayDays = 0;
+            updated.interestRate = 0;
+            updated.interestAmount = 0;
+            updated.totalRepayment = 0;
+            updated.stage = "ชำระคืนสำเร็จแล้ว (พร้อมเบิกใหม่)";
+          }
+          localStorage.setItem("zeta_draft_applicant", JSON.stringify(updated));
+        }
+      } catch (err) {}
+    }
+
+    async function settleRepaymentAndClearLoan(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+
+      r.requested = 0;
+      r.totalRepayment = 0;
+      r.status = "อนุมัติแล้ว";
+      r.stage = "ชำระคืนสำเร็จแล้ว (พร้อมเบิกใหม่)";
+
+      try { localStorage.setItem("zeta_applications", JSON.stringify(records)); } catch (err) {}
+      syncDraftCacheIfSameApplicant(r, toNum(r.limit), true);
+      renderList();
+
+      const ok = await syncClearLoanAfterRepaymentToSheet(r);
+      showToast(ok
+        ? "ปิดยอดกู้รอบนี้สำเร็จแล้ว ล้างข้อมูลการกู้ยืมออกและคงข้อมูลสำคัญไว้เบิกครั้งถัดไป"
+        : "อัปเดตในเครื่องแล้ว แต่ซิงก์ชีตไม่สำเร็จ");
+    }
+
+    async function saveCustomLimit(id) {
+      const input = document.getElementById(`limit-input-${id}`);
+      if (!input) return;
+      const nextLimit = Math.max(0, Math.min(10000, toNum(input.value)));
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+
+      r.limit = nextLimit;
+      try { localStorage.setItem("zeta_applications", JSON.stringify(records)); } catch (err) {}
+      syncDraftCacheIfSameApplicant(r, nextLimit, false);
+      renderList();
+
+      const ok = await syncLimitToSheet(id, nextLimit);
+      showToast(ok ? (`ปรับวงเงินเป็น ฿${nextLimit.toLocaleString("th-TH")} แล้ว`) : ("บันทึกในเครื่องแล้ว แต่ซิงก์วงเงินลงชีตไม่สำเร็จ"));
+    }
+
+    function getAdminPasscode() {
+      try { return localStorage.getItem("zeta_admin_passcode") || "adminzeta"; } catch (err) { return "adminzeta"; }
+    }
+    function togglePasscodePanel() {
+      const f = document.getElementById("changePasscodeForm");
+      f.classList.toggle("hidden");
+      f.classList.toggle("flex");
+    }
+    document.getElementById("changePasscodeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const np = document.getElementById("newPasscode").value.trim();
+      const cp = document.getElementById("confirmPasscode").value.trim();
+      if (np !== cp) {
+        document.getElementById("passcodeMismatch").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("passcodeMismatch").classList.add("hidden");
+      try { localStorage.setItem("zeta_admin_passcode", np); } catch (err) {}
+      this.reset();
+      togglePasscodePanel();
+      showToast("เปลี่ยนรหัสผ่านผู้ดูแลเรียบร้อยแล้ว");
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2600);
+    }
+    document.getElementById("unlockForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (document.getElementById("adminPinInput").value.trim() === getAdminPasscode()) {
+        document.getElementById("pinError").classList.add("hidden");
+        document.getElementById("adminLockGate").classList.add("hidden");
+        document.getElementById("adminContent").classList.remove("hidden");
+        document.getElementById("adminContent").classList.add("flex");
+        renderList();
+        fetchRecordsFromSheet(false);
+        showToast("ปลดล็อกระบบหลังบ้านสำเร็จ");
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    });
+    function lockAdmin() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminContent").classList.add("hidden");
+      document.getElementById("adminContent").classList.remove("flex");
+      document.getElementById("adminLockGate").classList.remove("hidden");
+      showToast("ล็อกระบบหลังบ้านแล้ว");
+    }
+    async function setStatus(id, status) {
+      const r = records.find(x => x.id === id);
+      if (r) {
+        r.status = status;
+        try { localStorage.setItem("zeta_applications", JSON.stringify(records)); } catch (err) {}
+        syncRejectedBlacklistCache(records);
+        renderList();
+        const ok = await syncStatusToSheet(id, status);
+        showToast(ok ? ("อัปเดตสถานะเป็น " + status + " แล้ว") : ("บันทึกในเครื่องแล้ว แต่ซิงก์ชีตไม่สำเร็จ"));
+      }
+    }
+    function renderList() {
+      const listEl = document.getElementById("recordsList");
+      try {
+        const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+        const f = document.getElementById("statusFilter").value || "all";
+
+        document.getElementById("stat-total").textContent = records.length + " ราย";
+        document.getElementById("stat-pending").textContent = records.filter(r => r.status === "รอตรวจสอบ").length + " ราย";
+        document.getElementById("stat-approved").textContent = records.filter(r => r.status === "อนุมัติแล้ว").length + " ราย";
+        document.getElementById("stat-amount").textContent = "฿" + records.reduce((s, r) => s + toNum(r.requested), 0).toLocaleString("th-TH");
+
+        const filtered = records.filter(r => {
+          const matchStatus = (f === "all" || String(r.status || "").trim() === f);
+          const matchQuery = !q ||
+            String(r.name || "").toLowerCase().includes(q) ||
+            String(r.displayId || r.id || "").toLowerCase().includes(q) ||
+            String(r.phone || "").includes(q) ||
+            String(r.receiveChannel || "").toLowerCase().includes(q);
+          return matchStatus && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-light-surface border border-light-outline-variant rounded-xl p-6 text-center flex flex-col gap-1">
+              <p class="font-title text-base font-semibold text-light-on-surface">ไม่พบรายการผู้สมัครที่แสดงผล</p>
+              <p class="font-body text-xs text-light-on-surface-variant">ข้อมูลในระบบมี ${records.length} รายการ ลองกดรีเฟรชหรือล้างตัวกรองค้นหา</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(r => {
+          const badgeCls = r.status === "อนุมัติแล้ว"
+            ? "bg-success-container text-on-success-container"
+            : r.status === "ปฏิเสธคำขอ"
+              ? "bg-light-error-container text-light-on-error-container"
+              : "bg-warning-container text-on-warning-container";
+          const currentLimit = toNum(r.limit);
+          const shownId = r.displayId || r.id;
+          const stageBadge = r.stage ? `<span class="col-span-2 text-light-primary font-medium">รอบรายการ: ${r.stage}</span>` : "";
+          const repayRow = toNum(r.totalRepayment) > 0
+            ? `<span class="col-span-2">ยอดที่ต้องชำระคืน: <strong class="text-warning tabular-nums">฿${toNum(r.totalRepayment).toLocaleString("th-TH")}</strong></span>`
+            : "";
+
+          const repaySettleBtn = r.status === "อนุมัติแล้ว"
+            ? `<button type="button" onclick="settleRepaymentAndClearLoan('${r.id}')" class="w-full py-2 px-3 rounded-md bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:opacity-95">ชำระคืนแล้ว (ล้างยอดกู้รอบนี้ • คงข้อมูลเบิกใหม่)</button>`
+            : "";
+
+          const docItems = [
+            { label: "1. คู่บัตร", url: r.doc1Url },
+            { label: "2. บัตร ปชช.", url: r.doc2Url },
+            { label: "3. บัตรยืนยัน", url: r.doc3Url }
+          ];
+
+          const docsGalleryHtml = docItems.map((doc) => {
+            const cleanUrl = String(doc.url || "").trim();
+            if (cleanUrl) {
+              return `
+                <a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="flex flex-col gap-1 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-1.5 hover:border-light-primary">
+                  <img src="${cleanUrl}" alt="${doc.label}" class="w-full h-20 object-cover rounded-md bg-light-surface">
+                  <span class="text-[11px] font-label text-light-primary text-center truncate">${doc.label}</span>
+                </a>`;
+            }
+            return `
+              <div class="flex flex-col items-center justify-center h-[106px] rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-1.5 text-center">
+                <span class="text-[11px] font-label text-light-on-surface-variant">${doc.label}</span>
+                <span class="text-[10px] text-light-outline">ยังไม่มีรูป</span>
+              </div>`;
+          }).join("");
+
+          return `
+          <article class="bg-light-surface border border-light-outline-variant rounded-xl p-4 shadow-sm flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+              <div>
+                <span class="font-mono text-xs text-light-primary block">${shownId}</span>
+                <h2 class="font-title text-base font-semibold text-light-on-surface">${r.name} (${r.age} ปี)</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full font-label text-xs ${badgeCls}">${r.status}</span>
+            </header>
+            <div class="grid grid-cols-2 gap-1.5 font-body text-xs text-light-on-surface-variant">
+              <span>โทร: <strong class="text-light-on-surface">${r.phone}</strong></span>
+              <span>จังหวัด: <strong class="text-light-on-surface">${r.province}</strong></span>
+              <span>รายได้: <strong class="text-light-on-surface tabular-nums">฿${toNum(r.income).toLocaleString("th-TH")}</strong></span>
+              <span>ขอรับ: <strong class="text-success tabular-nums">฿${toNum(r.requested).toLocaleString("th-TH")}</strong></span>
+              ${repayRow}
+              <span class="col-span-2">วงเงินสูงสุดปัจจุบัน: <strong class="text-light-primary tabular-nums">฿${currentLimit.toLocaleString("th-TH")}</strong></span>
+              <span class="col-span-2 p-2 rounded-md bg-light-surface-container text-light-on-surface">ช่องทางและเลขบัญชีรับเงิน: <strong class="font-mono text-light-primary">${r.receiveChannel || "-"}</strong></span>
+              ${stageBadge}
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-light-outline-variant">
+              ${docsGalleryHtml}
+            </div>
+            <div class="flex items-center gap-1.5 pt-2 border-t border-light-outline-variant">
+              <input id="limit-input-${r.id}" type="number" min="0" max="10000" step="1" value="${currentLimit}" placeholder="ระบุวงเงินใหม่ (บาท)" class="w-full px-3 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <button type="button" onclick="saveCustomLimit('${r.id}')" class="shrink-0 px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:opacity-95">บันทึกวงเงิน</button>
+            </div>
+            ${repaySettleBtn}
+            <footer class="flex items-center gap-2 pt-2 border-t border-light-outline-variant">
+              <button type="button" onclick="setStatus('${r.id}','อนุมัติแล้ว')" class="flex-1 py-2 rounded-md bg-success-container text-on-success-container font-label text-xs font-semibold">อนุมัติ</button>
+              <button type="button" onclick="setStatus('${r.id}','รอตรวจสอบ')" class="flex-1 py-2 rounded-md bg-warning-container text-on-warning-container font-label text-xs font-semibold">รอตรวจ</button>
+              <button type="button" onclick="setStatus('${r.id}','ปฏิเสธคำขอ')" class="flex-1 py-2 rounded-md bg-light-error-container text-light-on-error-container font-label text-xs font-semibold">ปฏิเสธ</button>
+            </footer>
+          </article>`;
+        }).join("");
+      } catch (err) {
+        listEl.innerHTML = `
+          <div class="bg-light-error-container border border-light-error rounded-xl p-4 text-light-on-error-container text-xs">
+            เกิดข้อผิดพลาดในการแสดงรายการ: ${err && err.message ? err.message : ""}
+          </div>`;
+      }
+    }
+    syncRejectedBlacklistCache(records);
+    renderList();
+  </script>
+</body></html>
